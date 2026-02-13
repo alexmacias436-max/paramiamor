@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para Sofía 💘</title>
+
+  <style>
+    :root{
+      --pink1:#ffb3c7;
+      --pink2:#ff7aa8;
+      --pink3:#ffd1dc;
+      --glass: rgba(0,0,0,.35);
+      --txt: rgba(255,255,255,.95);
+      --txt2: rgba(255,255,255,.82);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--txt);
+      overflow-x:hidden;
+      background: linear-gradient(135deg, var(--pink3), var(--pink1), var(--pink2));
+      min-height:100vh;
+    }
+
+    .bg{
+      position:fixed;
+      inset:0;
+      z-index:-5;
+      background: radial-gradient(1200px 700px at 20% 20%, rgba(255,255,255,.35), transparent 60%),
+                  radial-gradient(1000px 600px at 80% 85%, rgba(255,255,255,.20), transparent 60%),
+                  linear-gradient(135deg, var(--pink3), var(--pink1), var(--pink2));
+      filter:saturate(1.05);
+    }
+    .overlay{
+      position:fixed;
+      inset:0;
+      z-index:-4;
+      background: rgba(0,0,0,.35);
+      pointer-events:none;
+    }
+
+    /* Pantalla de inicio */
+    #startScreen{
+      position:fixed;
+      inset:0;
+      z-index:50;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+    }
+    .startCard{
+      width:min(560px, 96vw);
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:22px;
+      padding:22px 18px;
+      text-align:center;
+      box-shadow:0 20px 80px rgba(0,0,0,.45);
+    }
+    .startCard h1{
+      margin:0 0 10px;
+      font-size: clamp(26px, 4.4vw, 44px);
+      letter-spacing:-.02em;
+    }
+    .startCard p{
+      margin:0 0 16px;
+      color:var(--txt2);
+      line-height:1.45;
+    }
+    .bigBtn{
+      border:0;
+      cursor:pointer;
+      padding:14px 18px;
+      width:100%;
+      border-radius:16px;
+      font-size:18px;
+      font-weight:900;
+      background: linear-gradient(135deg, #ff2d55, #ff7aa8);
+      color:#fff;
+      box-shadow:0 12px 28px rgba(255,45,85,.25);
+    }
+    .note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(255,255,255,.78);
+    }
+
+    /* Secciones */
+    .section{
+      min-height: 100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 48px 18px;
+      position:relative;
+      z-index:2;
+    }
+    h2{
+      margin:0;
+      font-size: clamp(26px, 4vw, 54px);
+      line-height:1.15;
+      text-shadow: 0 10px 30px rgba(0,0,0,.55);
+    }
+
+    .textCard{
+      width:min(900px, 96vw);
+      padding: 22px 18px;
+      background: rgba(0,0,0,.30);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:22px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 70px rgba(0,0,0,.35);
+    }
+    .textSmall{
+      margin-top:12px;
+      color:var(--txt2);
+      font-size: 15px;
+      line-height:1.5;
+    }
+
+    /* “Gotas” de fotos */
+    #photoRain{
+      position:fixed;
+      inset:0;
+      z-index:1;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .drop{
+      position:absolute;
+      top:-140px;
+      width: 110px;
+      max-width: 34vw;
+      border-radius: 16px;
+      box-shadow:0 18px 55px rgba(0,0,0,.45);
+      opacity:.92;
+      transform: rotate(var(--rot));
+      animation: fall var(--dur) linear forwards;
+      will-change: transform, top, opacity;
+      filter: saturate(1.05) contrast(1.03);
+    }
+    @keyframes fall{
+      to {
+        top: 115vh;
+        transform: translateX(var(--drift)) rotate(calc(var(--rot) + 6deg));
+        opacity: 0.85;
+      }
+    }
+
+    /* Corazones */
+    #hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:5;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      bottom:-30px;
+      opacity:.85;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.35));
+    }
+    @keyframes floatUp{
+      to {
+        transform: translateY(-110vh) translateX(var(--dx));
+        opacity: 0;
+      }
+    }
+
+    /* Botones */
+    .btnRow{
+      margin-top:18px;
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      flex-wrap:wrap;
+      position:relative;
+      min-height: 64px;
+    }
+    button{
+      border:0;
+      cursor:pointer;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 900;
+      user-select:none;
+      box-shadow:0 12px 28px rgba(0,0,0,.25);
+    }
+    #yesBtn{
+      background: linear-gradient(135deg, #ff2d55, #ff7aa8);
+      color:#fff;
+    }
+    #noBtn{
+      background: rgba(255,255,255,.14);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.20);
+      position:absolute;
+      left: 52%;
+      top: 0;
+      transform: translateX(-50%);
+    }
+
+    /* FINAL: Polaroid + nota */
+    #finalOverlay{
+      position:fixed;
+      inset:0;
+      z-index:100;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 26px 18px;
+      background: rgba(0,0,0,.60);
+      backdrop-filter: blur(10px);
+    }
+    .finalStage{
+      position:relative;
+      width:min(980px, 96vw);
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    /* Polaroid */
+    .polaroid{
+      width:min(420px, 92vw);
+      background:#fff;
+      color:#111;
+      border-radius:16px;
+      padding:14px 14px 18px;
+      box-shadow:0 26px 80px rgba(0,0,0,.55);
+      transform: rotate(-2deg);
+      position:relative;
+    }
+    .polaroid::before{
+      /* “tape” */
+      content:"";
+      position:absolute;
+      top:-10px;
+      left:50%;
+      transform:translateX(-50%) rotate(-6deg);
+      width:140px;
+      height:34px;
+      background: rgba(255,255,255,.55);
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:10px;
+      box-shadow:0 8px 20px rgba(0,0,0,.18);
+    }
+    .polaroid img{
+      width:100%;
+      height:auto;
+      border-radius:12px;
+      display:block;
+      object-fit:cover;
+    }
+    .polaroid .caption{
+      margin-top:12px;
+      font-weight:900;
+      letter-spacing:.2px;
+      font-size:20px;
+      text-align:center;
+    }
+
+    /* Nota pegada */
+    .sticky{
+      width:min(520px, 94vw);
+      background: #fff2a8;
+      color:#2b2416;
+      border-radius:18px;
+      padding:18px 18px 16px;
+      box-shadow:0 26px 80px rgba(0,0,0,.45);
+      transform: rotate(1.5deg);
+      position:relative;
+      border:1px solid rgba(0,0,0,.08);
+    }
+    .sticky::before{
+      /* tape */
+      content:"";
+      position:absolute;
+      top:-12px;
+      left:18px;
+      width:160px;
+      height:36px;
+      background: rgba(255,255,255,.55);
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:10px;
+      transform: rotate(8deg);
+      box-shadow:0 8px 20px rgba(0,0,0,.18);
+    }
+    .sticky h3{
+      margin:0 0 10px;
+      font-size:22px;
+      letter-spacing:.2px;
+    }
+    .sticky p{
+      margin:0;
+      font-size:16px;
+      line-height:1.55;
+      white-space:pre-wrap;
+    }
+
+    .closeRow{
+      margin-top:14px;
+      display:flex;
+      justify-content:center;
+      width:100%;
+    }
+    .closeBtn{
+      background: rgba(255,255,255,.16);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.22);
+      padding:12px 16px;
+      border-radius:999px;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow:none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <div id="photoRain"></div>
+  <div id="hearts"></div>
+
+  <audio id="music" preload="auto" loop>
+    <source src="music.mp4" type="audio/mp4">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="startScreen">
+    <div class="startCard">
+      <h1>💘 Para Sofía</h1>
+      <p>Presiona <b>Entrar</b> para empezar con fotos, corazones y música.</p>
+      <button class="bigBtn" id="enterBtn">Entrar 💖</button>
+      <div class="note">El navegador necesita un click para dejar sonar la música.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="textCard">
+      <h2>Desde que llegaste a mi vida…</h2>
+      <div class="textSmall">Baja poquito a poquito ❤️</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="textCard">
+      <h2>Cada momento contigo es especial ❤️</h2>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="textCard">
+      <h2>No quiero que este 14 pase como un día más…</h2>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="textCard">
+      <h2>Por eso…</h2>
+    </div>
+  </div>
+
+  <div class="section" id="question">
+    <div class="textCard">
+      <h2>¿Me darías el honor de ser tu primer San Valentín? ❤️</h2>
+
+      <div class="btnRow" id="btnRow">
+        <button id="yesBtn" type="button">Sí 💘</button>
+        <button id="noBtn" type="button">No 🙈</button>
+      </div>
+
+      <div class="textSmall" id="noHint" style="display:none;">
+        😭 No se puede… solo hay una respuesta correcta jaja
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL -->
+  <div id="finalOverlay">
+    <div class="finalStage">
+      <div class="polaroid">
+        <img id="finalPhoto" src="" alt="00" />
+        <div class="caption">Te amo mi vida ❤️</div>
+      </div>
+
+      <div class="sticky">
+        <h3>💌 Mi vida</h3>
+        <p id="finalNote">Te amo tanto mi vida cada risa, abrazo y momento contigo es especial, le agradezco a Dios por ponerme a una mujer tan maravillosa en mi camino. Espero que sigamos juntos toda la vida para seguir sorprendiendote así y darte todo el amor que te mereces.</p>
+      </div>
+
+      <div class="closeRow">
+        <button class="closeBtn" id="closeFinal" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PHOTO_BASES = ["01","02","04","05","06","07","09"]; // si NO tienes 09, bórralo
+    const EXTS = ["jpg","jpeg","JPG","JPEG"];
+
+    const rain = document.getElementById("photoRain");
+    const hearts = document.getElementById("hearts");
+    const music = document.getElementById("music");
+
+    const startScreen = document.getElementById("startScreen");
+    const enterBtn = document.getElementById("enterBtn");
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const noHint = document.getElementById("noHint");
+
+    const finalOverlay = document.getElementById("finalOverlay");
+    const finalPhoto = document.getElementById("finalPhoto");
+    const closeFinal = document.getElementById("closeFinal");
+
+    function firstThatLoads(candidates){
+      return new Promise((resolve)=>{
+        let i = 0;
+        const img = new Image();
+        const tryNext = ()=>{
+          if(i >= candidates.length) return resolve(null);
+          img.onload = ()=> resolve(img.src);
+          img.onerror = tryNext;
+          img.src = candidates[i++] + "?v=" + Date.now();
+        };
+        tryNext();
+      });
+    }
+
+    async function resolveOne(base){
+      const candidates = EXTS.map(e => `photos/${base}.${e}`);
+      return await firstThatLoads(candidates);
+    }
+    async function resolveFinal00(){
+      const candidates = EXTS.map(e => `photos/00.${e}`);
+      return await firstThatLoads(candidates);
+    }
+
+    let PHOTO_URLS = [];
+    async function initPhotos(){
+      const urls = [];
+      for(const b of PHOTO_BASES){
+        const u = await resolveOne(b);
+        if(u) urls.push(u);
+      }
+      PHOTO_URLS = urls;
+    }
+
+    // Separación para que no caigan juntas
+    const recentX = [];
+    function getSpacedX(){
+      let tries = 0;
+      while(tries++ < 25){
+        const x = Math.random() * 100;
+        let ok = true;
+        for(const rx of recentX){
+          if(Math.abs(rx - x) < 14) { ok = false; break; }
+        }
+        if(ok){
+          recentX.push(x);
+          if(recentX.length > 8) recentX.shift();
+          return x;
+        }
+      }
+      return Math.random()*100;
+    }
+
+    function spawnDrop(){
+      if(!PHOTO_URLS.length) return;
+      const img = document.createElement("img");
+      img.className = "drop";
+      img.src = PHOTO_URLS[Math.floor(Math.random()*PHOTO_URLS.length)];
+
+      const x = getSpacedX();
+      const size = 80 + Math.random()*55;
+      const dur  = 6 + Math.random()*6;
+      const drift= (Math.random()*120 - 60).toFixed(0) + "px";
+      const rot  = (Math.random()*12 - 6).toFixed(1) + "deg";
+
+      img.style.left = x + "vw";
+      img.style.width = size + "px";
+      img.style.setProperty("--dur", dur + "s");
+      img.style.setProperty("--drift", drift);
+      img.style.setProperty("--rot", rot);
+
+      rain.appendChild(img);
+      setTimeout(()=> img.remove(), (dur*1000)+800);
+    }
+
+    function spawnHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = (Math.random() < 0.5) ? "❤️" : "💖";
+      h.style.left = (Math.random()*100) + "vw";
+      h.style.fontSize = (14 + Math.random()*22) + "px";
+      h.style.setProperty("--dx", (Math.random()*120 - 60).toFixed(0) + "px");
+      const dur = 4 + Math.random()*4;
+      h.style.animationDuration = dur + "s";
+      hearts.appendChild(h);
+      setTimeout(()=> h.remove(), (dur*1000)+400);
+    }
+
+    function moveNo(){
+      const pad = 10;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const x = Math.random() * (vw - 160 - pad*2) + pad;
+      const y = Math.random() * (vh - 80 - pad*2) + pad;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transform = "translateX(0)";
+      noHint.style.display = "block";
+    }
+    ["mouseenter","mousedown","pointerdown","touchstart","click"].forEach(ev=>{
+      noBtn.addEventListener(ev, (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+    });
+
+    let dropTimer=null, heartTimer=null;
+
+    enterBtn.addEventListener("click", async ()=>{
+      await initPhotos();
+      startScreen.style.display = "none";
+
+      try{
+        music.volume = 0.9;
+        await music.play();
+      }catch(e){}
+
+      dropTimer = setInterval(spawnDrop, 520);
+      heartTimer= setInterval(spawnHeart, 320);
+
+      for(let i=0;i<6;i++) setTimeout(spawnDrop, i*120);
+      for(let i=0;i<6;i++) setTimeout(spawnHeart, i*140);
+
+      document.addEventListener("click", ()=>{ if(music.paused) music.play().catch(()=>{}); });
+    });
+
+    yesBtn.addEventListener("click", async ()=>{
+      const finalUrl = await resolveFinal00();
+      if(!finalUrl){
+        alert("No encontré la foto final. Asegúrate que exista photos/00.jpg (o .JPG/.jpeg).");
+        return;
+      }
+      finalPhoto.src = finalUrl;
+      finalOverlay.style.display = "flex";
+      for(let i=0;i<26;i++) setTimeout(spawnHeart, i*60);
+    });
+
+    closeFinal.addEventListener("click", ()=>{
+      finalOverlay.style.display = "none";
+    });
+
+  </script>
+</body>
+</html>
